@@ -1,0 +1,16 @@
+# Built packages
+dist/
+*.zip
+*.crx
+
+# Private key Chrome creates when packing an extension. Never commit it.
+*.pem
+
+# OS and editor files
+.DS_Store
+__MACOSX/
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
