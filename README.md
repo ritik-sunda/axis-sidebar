@@ -6,7 +6,7 @@
 
 <p align="center">
   An Arc-style vertical sidebar for Chrome: spaces, pinned sites and folders, Favorites, Peek, a command palette and themes.<br>
-  <a href="https://chromewebstore.google.com/detail/lobiepodbinjjdehjidnnbnmeimppplu"><b>Get it on the Chrome Web Store</b></a>
+  <a href="https://chromewebstore.google.com/detail/axis-sidebar/lobiepodbinjjdehjidnnbnmeimpppln"><b>Get it on the Chrome Web Store</b></a>
 </p>
 
 <p align="center">
