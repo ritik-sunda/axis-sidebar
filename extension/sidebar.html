@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axis Sidebar</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+
+<body>
+  <aside class="sidebar">
+    <!-- Image/video theme layer (sits behind everything else) -->
+    <div class="sidebar-media" id="sidebar-media" aria-hidden="true"></div>
+
+    <!-- Favorites: the same in every space (drag tabs or pins in here) -->
+    <div id="favorites-grid" class="favorites-grid" aria-label="Favorites"></div>
+
+    <div class="sidebar-header">
+      <!-- Space Title (No dropdown chevron) -->
+      <h2 class="space-title-wrapper">
+        <span id="active-space-title"></span>
+      </h2>
+
+      <!-- More Options Button (...) with the Dropdown Menu -->
+      <div class="space-header-container">
+        <button id="space-options-btn" class="header-icon-btn" type="button" title="Space Options">⋯</button>
+
+        <!-- Arc-Style Dropdown Menu -->
+        <div id="space-dropdown" class="arc-menu hidden">
+          <button id="menu-rename-space" type="button">Rename Space...</button>
+          <button id="menu-new-folder" type="button">New Folder</button>
+          <div class="menu-divider"></div>
+          <button id="menu-edit-theme" type="button">Themes</button>
+          <div class="menu-divider"></div>
+          <button id="menu-manage-spaces" type="button">Manage Spaces...</button>
+          <button id="menu-import" type="button" title="Import from Arc, another browser or Chrome, or back up and restore Axis">Import &amp; Backup...</button>
+          <button id="menu-shortcuts" type="button" title="See and change Axis's keyboard shortcuts">Keyboard Shortcuts...</button>
+          <div class="menu-divider"></div>
+          <button id="menu-delete-space" type="button">Delete Space</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Continuous Carousel Viewport for All Spaces -->
+    <div id="spaces-carousel-viewport" class="spaces-carousel-viewport">
+      <div id="spaces-carousel-track" class="spaces-carousel-track"></div>
+    </div>
+
+    <!-- Tabs playing sound (not the one you're looking at) -->
+    <div id="media-dock" class="media-dock" aria-label="Playing now" hidden></div>
+
+    <!-- Add Space Paginator at the bottom -->
+    <div id="space-dots-container"></div>
+  </aside>
+
+  <dialog id="panel-dialog" aria-labelledby="panel-dialog-label">
+    <form id="panel-dialog-form">
+      <label id="panel-dialog-label" for="panel-dialog-input"></label>
+      <input id="panel-dialog-input" type="text" autocomplete="off">
+      <div class="panel-dialog-actions">
+        <button id="panel-dialog-cancel" type="button">Cancel</button>
+        <button id="panel-dialog-accept" type="submit">OK</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="frame-gate.js" data-load="shortcuts.js dialogs.js media-store.js pin-folders.js sidebar.js"></script>
+</body>
+
+</html>

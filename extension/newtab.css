@@ -1,0 +1,633 @@
+html {
+    height: 100%;
+    background-color: #1e1e2e;
+    color-scheme: normal;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    color: #ffffff;
+    font-family: var(--ntp-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-color 0.35s ease;
+}
+
+.ntp {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 25vh;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.ntp-space {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.75;
+    margin-bottom: 18px;
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ntp-space:empty {
+    visibility: hidden;
+}
+
+.ntp-clock {
+    font-size: 88px;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ntp-date {
+    margin-top: 10px;
+    font-size: 17px;
+    opacity: 0.72;
+}
+
+/* The search bar stays centred under the clock; the engine button sits to its left */
+.ntp-search-row {
+    position: relative;
+    margin-top: 36px;
+}
+
+.ntp-engine-btn {
+    position: absolute;
+    right: 100%;
+    top: 0;
+    margin-right: 10px;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 40px rgba(0, 0, 0, 0.25);
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.ntp-engine-btn svg {
+    opacity: 0.75;
+}
+
+.ntp-engine-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.26);
+}
+
+.ntp-engine-btn:hover svg {
+    opacity: 1;
+}
+
+.ntp-engine-btn:active {
+    transform: scale(0.96);
+}
+
+.ntp-engine-btn:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 3px;
+}
+
+html.ntp-light .ntp-engine-btn {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+html.ntp-light .ntp-engine-btn:hover {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+/* Narrow windows: no room on the left, so tuck it inside the bar's left edge */
+@media (max-width: 760px) {
+    .ntp-engine-btn {
+        position: static;
+        margin: 0 0 10px;
+    }
+    .ntp-search-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.ntp-search {
+    width: min(560px, calc(100vw - 48px));
+    height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 40px rgba(0, 0, 0, 0.25);
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    text-align: left;
+    cursor: text;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.ntp-search:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.26);
+}
+
+.ntp-search:active {
+    transform: scale(0.995);
+}
+
+.ntp-search:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 3px;
+}
+
+.ntp-search svg {
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+.ntp-search span {
+    opacity: 0.55;
+}
+
+/* Bright space themes: dark text */
+html.ntp-light body {
+    color: #18181b;
+}
+
+html.ntp-light .ntp-space {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+html.ntp-light .ntp-clock {
+    text-shadow: none;
+}
+
+html.ntp-light .ntp-search {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+html.ntp-light .ntp-search:hover {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+html.ntp-light .ntp-search:focus-visible {
+    outline-color: rgba(0, 0, 0, 0.4);
+}
+
+@media (max-height: 560px) {
+    .ntp { padding-top: 12vh; }
+    .ntp-clock { font-size: 64px; }
+}
+
+/* =========================================================
+   IMAGE / VIDEO BACKGROUND
+========================================================= */
+.ntp-media-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    display: none;
+    pointer-events: none;
+}
+
+html.ntp-has-media .ntp-media-layer {
+    display: block;
+}
+
+.ntp-media-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 38%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.08) 70%);
+}
+
+html.ntp-light .ntp-media-layer::after {
+    background: radial-gradient(ellipse 70% 60% at 50% 38%, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05) 70%);
+}
+
+html.ntp-has-media:not(.ntp-light) .ntp-clock,
+html.ntp-has-media:not(.ntp-light) .ntp-date,
+html.ntp-has-media:not(.ntp-light) .ntp-space {
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   THEME BUTTON (bottom-left) + PANEL
+========================================================= */
+.ntp-theme-btn {
+    position: fixed;
+    left: 28px;
+    bottom: 26px;
+    z-index: 5;
+    height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.25);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.18s ease, gap 0.25s ease, border-color 0.18s ease;
+}
+
+.ntp-theme-btn svg {
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+.ntp-theme-btn-label {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 13.5px;
+    font-weight: 550;
+    opacity: 0;
+    transition: max-width 0.25s ease, opacity 0.2s ease;
+}
+
+.ntp-theme-btn:hover,
+.ntp-theme-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.26);
+    gap: 8px;
+}
+
+.ntp-theme-btn:hover .ntp-theme-btn-label,
+.ntp-theme-btn[aria-expanded="true"] .ntp-theme-btn-label {
+    max-width: 100px;
+    opacity: 1;
+}
+
+.ntp-theme-btn:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 3px;
+}
+
+html.ntp-light .ntp-theme-btn {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+html.ntp-light .ntp-theme-btn:hover,
+html.ntp-light .ntp-theme-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.ntp-theme-panel {
+    position: fixed;
+    left: 28px;
+    bottom: 82px;
+    z-index: 6;
+    width: 364px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(26, 26, 30, 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    color: #f4f4f5;
+    transform-origin: bottom left;
+    animation: ntpPanelIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ntp-theme-panel[hidden] {
+    display: none;
+}
+
+@keyframes ntpPanelIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+}
+
+.ntp-panel-title {
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 12px;
+}
+
+.ntp-section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 14px 0 8px;
+}
+
+.ntp-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ntp-option:hover {
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.ntp-option.active {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.ntp-opt-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ntp-opt-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ntp-opt-text strong {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.ntp-opt-text small {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.ntp-check {
+    opacity: 0;
+    font-weight: 700;
+}
+
+.ntp-option.active .ntp-check {
+    opacity: 1;
+}
+
+.ntp-opt-swatch {
+    position: relative;
+    overflow: hidden;
+}
+
+.ntp-match-adjust {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.ntp-small-btn {
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.ntp-small-btn[hidden] {
+    display: none;
+}
+
+.ntp-small-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.ntp-editor-frame {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    height: 440px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color-scheme: normal;
+}
+
+/* Sidebar pinned open: move the theme button/panel out from under it */
+html:has(#arc-sidebar-drawer.pinned) .ntp-theme-btn,
+html:has(#arc-sidebar-drawer.pinned) .ntp-theme-panel {
+    left: 302px;
+}
+
+.ntp-theme-btn,
+.ntp-theme-panel {
+    transition-property: background-color, gap, border-color, left;
+}
+
+
+/* ---------- First-run import tip under the search bar ---------- */
+.ntp-import-hint {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 3px 3px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13px;
+    user-select: none;
+    animation: ntp-hint-in 0.4s ease 0.3s both;
+}
+
+.ntp-import-hint[hidden] {
+    display: none;
+}
+
+.ntp-import-hint a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.ntp-import-hint a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ntp-import-hint button {
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    opacity: 0.55;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ntp-import-hint button:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+html.ntp-light .ntp-import-hint {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+html.ntp-light .ntp-import-hint button:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+@keyframes ntp-hint-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+
+/* ---------- "Different for each space" ---------- */
+.ntp-scope {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ntp-scope-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ntp-scope-text strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ntp-scope-text small {
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.55);
+    overflow-wrap: anywhere;
+}
+
+.ntp-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 36px;
+    height: 21px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.ntp-switch span {
+    position: absolute;
+    top: 2.5px;
+    left: 2.5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.18s ease;
+}
+
+.ntp-switch[aria-checked="true"] {
+    background: #34c759;
+}
+
+.ntp-switch[aria-checked="true"] span {
+    transform: translateX(15px);
+}
+
+.ntp-switch:focus-visible,
+.ntp-link-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.ntp-link-btn {
+    display: block;
+    margin: -4px 0 10px 12px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.6);
+    font: inherit;
+    font-size: 11.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.ntp-link-btn:hover {
+    color: #ffffff;
+}
+
+.ntp-link-btn[hidden] {
+    display: none;
+}

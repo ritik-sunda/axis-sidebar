@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>New Tab</title>
+  <!-- Paints the last background colour before the page loads (no default-colour flash) -->
+  <script src="newtab-first-paint.js"></script>
+  <!-- content.css styles the hover sidebar drawer that content.js adds to this page -->
+  <link rel="stylesheet" href="content.css">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+
+<body>
+  <!--
+    Axis New Tab page (registered with chrome_url_overrides in manifest.json).
+    Chrome never lets extensions inject into its own New Tab page, so Axis
+    provides this page instead and loads the same sidebar code (content.js) here.
+  -->
+
+  <!-- Image/video background (only when you pick one for the new tab) -->
+  <div class="ntp-media-layer" id="ntp-media-layer" aria-hidden="true"></div>
+
+  <main class="ntp">
+    <div class="ntp-space" id="ntp-space-name"></div>
+    <div class="ntp-clock" id="ntp-clock"></div>
+    <div class="ntp-date" id="ntp-date"></div>
+
+    <div class="ntp-search-row">
+      <!-- Opens Chrome's own search engine settings. Axis always searches with the
+           engine chosen there (Chrome Search API), so it never changes it itself. -->
+      <button class="ntp-engine-btn" id="ntp-engine-btn" type="button"
+        title="Search engine: choose it in Chrome's settings" aria-label="Choose search engine in Chrome settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.5"></circle>
+          <line x1="14.8" y1="14.8" x2="20" y2="20"></line>
+          <line x1="7.2" y1="8.4" x2="12.8" y2="8.4"></line>
+          <line x1="7.2" y1="11.6" x2="12.8" y2="11.6"></line>
+          <circle cx="9" cy="8.4" r="1.1" fill="currentColor" stroke="none"></circle>
+          <circle cx="11.2" cy="11.6" r="1.1" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </button>
+
+      <button class="ntp-search" id="ntp-search" type="button" aria-label="Search or enter URL">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search or enter URL...</span>
+      </button>
+    </div>
+
+    <!-- First run only: shown while Axis is still empty -->
+    <div class="ntp-import-hint" id="ntp-import-hint" hidden>
+      <a href="import.html#arc" id="ntp-import-link">Coming from Arc? Bring your spaces and pinned tabs <span aria-hidden="true">→</span></a>
+      <button type="button" id="ntp-import-dismiss" aria-label="Hide this tip" title="Hide">×</button>
+    </div>
+  </main>
+
+  <!-- Bottom-left: this page's own theme -->
+  <button class="ntp-theme-btn" id="ntp-theme-btn" type="button" aria-haspopup="dialog" aria-expanded="false"
+    aria-controls="ntp-theme-panel">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.3-4-7.7-9-7.7z"></path>
+      <circle cx="7.5" cy="11" r="1.3" fill="currentColor" stroke="none"></circle>
+      <circle cx="10.5" cy="7.2" r="1.3" fill="currentColor" stroke="none"></circle>
+      <circle cx="15.2" cy="7.8" r="1.3" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span class="ntp-theme-btn-label">Customize</span>
+  </button>
+
+  <div class="ntp-theme-panel" id="ntp-theme-panel" role="dialog" aria-label="New tab theme" hidden>
+    <div class="ntp-panel-title">New tab theme</div>
+
+    <!-- One theme for every space, or a different one for each -->
+    <div class="ntp-scope">
+      <div class="ntp-scope-text">
+        <strong id="ntp-scope-label">Different for each space</strong>
+        <small id="ntp-scope-sub">Different new tab theme for different spaces</small>
+      </div>
+      <button type="button" class="ntp-switch" id="ntp-per-space" role="switch" aria-checked="false"
+        aria-labelledby="ntp-scope-label" aria-describedby="ntp-scope-sub"><span></span></button>
+    </div>
+    <button type="button" class="ntp-link-btn" id="ntp-scope-reset" hidden>Use the same theme as other spaces</button>
+
+    <button type="button" class="ntp-option" id="ntp-opt-match">
+      <span class="ntp-opt-swatch" id="ntp-match-swatch"></span>
+      <span class="ntp-opt-text">
+        <strong>Match sidebar</strong>
+        <small id="ntp-match-sub">Follows your current space's colours</small>
+      </span>
+      <span class="ntp-check" aria-hidden="true">✓</span>
+    </button>
+    <button type="button" class="ntp-small-btn ntp-match-adjust" id="ntp-match-adjust" hidden>Adjust area</button>
+
+    <!-- The same theme palette as the sidebar, editing only the new tab's theme -->
+    <iframe class="ntp-editor-frame" id="ntp-editor-frame" title="New tab theme palette"></iframe>
+  </div>
+
+  <!-- Runs before first paint so the theme shows without a flash -->
+  <script src="media-store.js"></script>
+  <script src="newtab.js"></script>
+  <script src="shortcuts.js"></script>
+  <script src="content.js"></script>
+</body>
+
+</html>

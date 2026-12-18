@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Axis Command Bar</title>
+  <link rel="stylesheet" href="command-bar.css">
+</head>
+
+<body>
+  <!--
+    The command bar lives in its own extension page (loaded in an iframe by content.js)
+    so the website underneath can't read what you type or the history/bookmark
+    suggestions shown here: the page and this frame are different origins.
+  -->
+  <div id="cmd-bar" class="cmd-bar">
+    <div class="cmd-input-row">
+      <div id="cmd-input-icon" class="cmd-input-icon"></div>
+      <input id="cmd-input" type="text" placeholder="Search or enter URL..." autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="true" aria-controls="cmd-results" aria-autocomplete="list" />
+      <button id="cmd-clear" class="cmd-clear" type="button" title="Clear" aria-label="Clear" hidden>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="cmd-results" class="cmd-results" role="listbox"></div>
+    <div class="cmd-footer">
+      <span aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span aria-hidden="true"><kbd>↵</kbd> Open</span>
+      <span aria-hidden="true"><kbd>esc</kbd> Close</span>
+      <!-- Off until you turn it on: suggestions come from Google, while searches
+           always use the engine chosen in Chrome's settings -->
+      <button type="button" class="cmd-suggest-toggle" id="cmd-suggest-toggle" role="switch" aria-checked="false"
+        title="Show Google's search suggestions as you type. Searches still use the search engine chosen in Chrome.">
+        Google suggestions
+        <span class="cmd-switch" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <script src="frame-gate.js" data-load="shortcuts.js command-bar.js"></script>
+</body>
+
+</html>

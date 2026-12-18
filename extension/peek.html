@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Peek</title>
+  <link rel="stylesheet" href="peek.css">
+</head>
+
+<body>
+  <div class="peek-bar">
+    <img class="peek-icon" id="peek-icon" alt="" width="16" height="16">
+    <span class="peek-host" id="peek-host"></span>
+    <div class="peek-actions">
+      <button type="button" id="peek-open" title="Open as a normal tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6"></path>
+          <path d="M10 14 21 3"></path>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        </svg>
+        <span>Open as tab</span>
+      </button>
+      <button type="button" id="peek-close" class="peek-icon-btn" title="Close (Esc)" aria-label="Close Peek">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="peek-body">
+    <div class="peek-spinner" id="peek-spinner" aria-hidden="true"></div>
+    <p class="peek-message" id="peek-message" hidden></p>
+    <!-- A site that only allows itself in a normal tab (e.g. Reddit, GitHub) -->
+    <div class="peek-blocked" id="peek-blocked" hidden>
+      <img class="peek-blocked-icon" id="peek-blocked-icon" alt="" width="32" height="32">
+      <h2 id="peek-blocked-title">This site can't be shown in a Peek</h2>
+      <p>It only allows itself to be opened in a normal tab.</p>
+      <div class="peek-blocked-actions">
+        <button type="button" class="peek-blocked-back" id="peek-blocked-back" hidden>Go back</button>
+        <button type="button" class="peek-blocked-open" id="peek-blocked-open">Open as tab</button>
+      </div>
+    </div>
+    <!-- No allow-top-navigation: a page can't take over the tab it's peeked from -->
+    <iframe id="peek-frame" title="Peek"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-presentation allow-pointer-lock"
+      allow="fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write"></iframe>
+  </div>
+  <script src="peek.js"></script>
+</body>
+
+</html>

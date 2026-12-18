@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Import &amp; Backup · Axis</title>
+  <!-- content.css/content.js add the hover sidebar here too, so you can watch it fill in -->
+  <link rel="stylesheet" href="content.css">
+  <link rel="stylesheet" href="import.css">
+</head>
+
+<body>
+  <div class="imp-glow" aria-hidden="true"></div>
+
+  <main class="imp">
+    <header class="imp-brand">
+      <img src="icons/icon48.png" alt="" width="28" height="28">
+      <span>Axis</span>
+    </header>
+
+    <!-- STEP 1: where from -->
+    <section class="imp-step" id="step-source">
+      <h1>Bring your tabs into Axis</h1>
+      <p class="imp-lead">Pinned tabs become pins, spaces stay spaces and Favorites stay Favorites. Everything is read on this
+        computer and nothing is uploaded.</p>
+
+      <div class="imp-sources">
+        <button class="imp-source" type="button" data-source="arc">
+          <span class="imp-source-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+              <line x1="9" y1="4" x2="9" y2="20"></line>
+              <line x1="5.5" y1="8" x2="7" y2="8"></line>
+              <line x1="5.5" y1="11" x2="7" y2="11"></line>
+              <line x1="5.5" y1="14" x2="7" y2="14"></line>
+            </svg>
+          </span>
+          <span class="imp-source-text">
+            <strong>Arc</strong>
+            <span>Spaces, pinned tabs, folders and Favorites, with each space's colours</span>
+          </span>
+        </button>
+
+        <button class="imp-source" type="button" data-source="file">
+          <span class="imp-source-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 3 14 8 19 8"></polyline>
+              <path d="M9.5 13.5 12 16l2.5-2.5"></path>
+              <line x1="12" y1="10.5" x2="12" y2="16"></line>
+            </svg>
+          </span>
+          <span class="imp-source-text">
+            <strong>Another browser</strong>
+            <span>Safari, Firefox, Zen, Edge, Brave, Dia and others, from an exported bookmarks file</span>
+          </span>
+        </button>
+
+        <button class="imp-source" type="button" data-source="chrome-bookmarks">
+          <span class="imp-source-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"></path>
+            </svg>
+          </span>
+          <span class="imp-source-text">
+            <strong>Chrome bookmarks</strong>
+            <span>Turn bookmark folders into spaces or Favorites</span>
+          </span>
+        </button>
+
+        <button class="imp-source" type="button" data-source="chrome-tabs">
+          <span class="imp-source-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 17v4"></path>
+              <path d="M8 3h8l-1 6 3 3v2H6v-2l3-3z"></path>
+            </svg>
+          </span>
+          <span class="imp-source-text">
+            <strong>Chrome tabs</strong>
+            <span>Your pinned tabs in Chrome, and any other open tab</span>
+          </span>
+        </button>
+      </div>
+
+      <h2 class="imp-section" id="backup">Back up or move Axis</h2>
+      <p class="imp-lead imp-lead-small">Save everything to one file, then restore it after reinstalling or on another
+        computer.</p>
+      <div class="imp-sources">
+        <button class="imp-source" type="button" data-source="backup-save">
+          <span class="imp-source-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+          </span>
+          <span class="imp-source-text">
+            <strong>Save a backup</strong>
+            <span>Spaces, pins, folders, Favorites and themes in one file</span>
+          </span>
+        </button>
+        <button class="imp-source" type="button" data-source="backup-restore">
+          <span class="imp-source-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+              <path d="M3 4v5h5"></path>
+              <path d="M12 8v4l3 2"></path>
+            </svg>
+          </span>
+          <span class="imp-source-text">
+            <strong>Restore a backup</strong>
+            <span>Put Axis back the way it was from a backup file</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Backup: save -->
+    <section class="imp-step" id="step-backup" hidden>
+      <button class="imp-back" type="button" data-back>Back</button>
+      <h1>Save a backup</h1>
+      <p class="imp-lead">The file has your spaces, pinned tabs and folders, Favorites, themes and new tab settings. Open
+        tabs aren't included.</p>
+      <div class="imp-card">
+        <ul class="imp-counts" id="backup-counts"></ul>
+      </div>
+      <label class="imp-check imp-check-block" id="backup-media-row"><input type="checkbox" id="backup-media">
+        <span>Include image and video themes <span class="imp-faint" id="backup-media-size"></span></span></label>
+      <div class="imp-actions">
+        <button class="imp-btn imp-btn-primary" type="button" id="backup-save-btn">Download backup</button>
+      </div>
+      <p class="imp-fine" id="backup-done" role="status" hidden></p>
+    </section>
+
+    <!-- Backup: restore -->
+    <section class="imp-step" id="step-restore" hidden>
+      <button class="imp-back" type="button" data-back>Back</button>
+      <h1>Restore a backup</h1>
+      <p class="imp-lead">Pick a backup file saved by Axis. You'll see what's in it before anything changes.</p>
+      <label class="imp-drop" data-drop>
+        <input type="file" accept=".axisbackup,application/octet-stream" data-file-input>
+        <span class="imp-drop-title">Drop the backup file here</span>
+        <span class="imp-drop-or">or</span>
+        <span class="imp-btn">Choose file</span>
+      </label>
+      <p class="imp-error" data-error role="alert" hidden></p>
+      <div id="restore-preview" hidden>
+        <div class="imp-card">
+          <p class="imp-card-title" id="restore-from"></p>
+          <ul class="imp-counts" id="restore-counts"></ul>
+        </div>
+        <p class="imp-warn">Restoring replaces your current spaces, pins, folders, Favorites and themes. You can undo it
+          straight after.</p>
+        <div class="imp-actions">
+          <button class="imp-btn imp-btn-primary" type="button" id="restore-btn">Restore</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2a: Arc file -->
+    <section class="imp-step" id="step-arc" hidden>
+      <button class="imp-back" type="button" data-back>Back</button>
+      <h1>Import from Arc</h1>
+      <p class="imp-lead">Arc keeps your sidebar in one file called <code>StorableSidebar.json</code>. Pick it and Axis
+        shows you everything in it before anything is added.</p>
+
+      <ol class="imp-howto" id="arc-howto-mac">
+        <li>Click <b>Choose file</b> below.</li>
+        <li>In the window that opens, press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd> and paste this, then press <kbd>Return</kbd>:
+          <span class="imp-path">
+            <code id="arc-path-mac">~/Library/Application Support/Arc/StorableSidebar.json</code>
+            <button class="imp-copy" type="button" data-copy="arc-path-mac">Copy</button>
+          </span>
+        </li>
+        <li>Click <b>Open</b>.</li>
+      </ol>
+
+      <ol class="imp-howto" id="arc-howto-win" hidden>
+        <li>Click <b>Choose file</b> below.</li>
+        <li>Paste this into the address bar at the top of the window and press <kbd>Enter</kbd>:
+          <span class="imp-path">
+            <code id="arc-path-win">%LOCALAPPDATA%\Packages</code>
+            <button class="imp-copy" type="button" data-copy="arc-path-win">Copy</button>
+          </span>
+        </li>
+        <li>Open the folder that starts with <b>TheBrowserCompany.Arc</b>, then <b>LocalCache</b> › <b>Local</b> ›
+          <b>Arc</b>, and pick <b>StorableSidebar.json</b>.</li>
+      </ol>
+      <button class="imp-link" type="button" id="arc-other-os">Show the steps for Windows</button>
+
+      <label class="imp-drop" data-drop>
+        <input type="file" accept=".json,application/json" data-file-input>
+        <span class="imp-drop-title">Drop StorableSidebar.json here</span>
+        <span class="imp-drop-or">or</span>
+        <span class="imp-btn">Choose file</span>
+      </label>
+      <p class="imp-error" data-error role="alert" hidden></p>
+      <p class="imp-fine">Already exported Arc to a bookmarks file? Drop that here instead, it works too.</p>
+    </section>
+
+    <!-- STEP 2b: bookmarks file from any browser -->
+    <section class="imp-step" id="step-file" hidden>
+      <button class="imp-back" type="button" data-back>Back</button>
+      <h1>Import from another browser</h1>
+      <p class="imp-lead">Export your bookmarks as an HTML file from the other browser, then pick that file here. Folders
+        can become spaces, and you choose which ones.</p>
+
+      <ul class="imp-browsers">
+        <li><b>Safari:</b> File › Export › Bookmarks</li>
+        <li><b>Firefox and Zen:</b> Bookmarks › Manage bookmarks › Import and Backup › Export Bookmarks to HTML</li>
+        <li><b>Edge, Brave, Dia, Opera, Vivaldi:</b> open the bookmarks or favourites manager and choose Export</li>
+      </ul>
+
+      <label class="imp-drop" data-drop>
+        <input type="file" accept=".html,.htm,.json,text/html" data-file-input>
+        <span class="imp-drop-title">Drop the bookmarks file here</span>
+        <span class="imp-drop-or">or</span>
+        <span class="imp-btn">Choose file</span>
+      </label>
+      <p class="imp-error" data-error role="alert" hidden></p>
+    </section>
+
+    <!-- STEP 3: preview and choices -->
+    <section class="imp-step" id="step-preview" hidden>
+      <button class="imp-back" type="button" data-back>Back</button>
+      <h1 id="preview-title">Choose what to import</h1>
+      <p class="imp-lead" id="preview-summary"></p>
+
+      <div class="imp-options" id="preview-options">
+        <label class="imp-check" id="opt-colours-row"><input type="checkbox" id="opt-colours" checked> Use each space's
+          colours from Arc</label>
+        <label class="imp-check" id="opt-emoji-row"><input type="checkbox" id="opt-emoji" checked> Keep emoji in space
+          names</label>
+      </div>
+
+      <div class="imp-callout" id="profile-callout" role="note" hidden>
+        <div class="imp-callout-title" id="profile-title">These spaces came from different Arc profiles</div>
+        <ul class="imp-shared-list" id="profile-shared" hidden></ul>
+        <p id="profile-why"></p>
+        <p>To keep accounts apart, use a separate Chrome profile for each Arc profile: add Axis to each one and import
+          only that profile's spaces there.</p>
+        <div class="imp-callout-row">
+          <span>Import spaces from</span>
+          <div class="imp-seg" id="profile-filter" role="group" aria-label="Import spaces from"></div>
+        </div>
+      </div>
+
+      <div class="imp-groups" id="groups"></div>
+      <ul class="imp-notes" id="preview-notes"></ul>
+
+      <div class="imp-bar">
+        <span class="imp-bar-info" id="import-info"></span>
+        <button class="imp-btn imp-btn-primary" type="button" id="import-btn">Import</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: done -->
+    <section class="imp-step imp-done" id="step-done" hidden>
+      <div class="imp-done-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="5 12.5 10 17.5 19 7"></polyline>
+        </svg>
+      </div>
+      <h1 id="done-title">Imported</h1>
+      <ul class="imp-done-list" id="done-list"></ul>
+      <p class="imp-fine">Move your mouse to the left edge of any page to see them in the sidebar.</p>
+      <div class="imp-done-actions">
+        <button class="imp-btn" type="button" id="undo-btn">Undo import</button>
+        <button class="imp-btn" type="button" id="more-btn">Import more</button>
+        <button class="imp-btn imp-btn-primary" type="button" id="close-btn">Done</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="media-store.js"></script>
+  <script src="pin-folders.js"></script>
+  <script src="backup.js"></script>
+  <script src="import-sources.js"></script>
+  <script src="import.js"></script>
+  <script src="content.js"></script>
+</body>
+
+</html>

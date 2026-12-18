@@ -1,0 +1,935 @@
+:root {
+    color-scheme: dark;
+    --bg: #121214;
+    --text: #f4f4f5;
+    --muted: rgba(244, 244, 245, 0.62);
+    --faint: rgba(244, 244, 245, 0.38);
+    --card: rgba(255, 255, 255, 0.055);
+    --card-hover: rgba(255, 255, 255, 0.09);
+    --line: rgba(255, 255, 255, 0.1);
+    --field: rgba(255, 255, 255, 0.08);
+    --accent: #1f8a55;
+    --accent-text: #ffffff;
+    --glow-1: #1f8a55;
+    --glow-2: #101a14;
+    --danger: #ff8a80;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        color-scheme: light;
+        --bg: #f6f6f7;
+        --text: #18181b;
+        --muted: rgba(24, 24, 27, 0.62);
+        --faint: rgba(24, 24, 27, 0.4);
+        --card: rgba(255, 255, 255, 0.78);
+        --card-hover: #ffffff;
+        --line: rgba(24, 24, 27, 0.1);
+        --field: rgba(24, 24, 27, 0.06);
+        --danger: #c62828;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Soft wash of the active space's colours across the top of the page */
+.imp-glow {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 420px;
+    pointer-events: none;
+    background:
+        radial-gradient(60% 90% at 20% 0%, var(--glow-1) 0%, transparent 70%),
+        radial-gradient(50% 80% at 85% 0%, var(--glow-2) 0%, transparent 70%);
+    opacity: 0.32;
+    filter: blur(10px);
+}
+
+.imp {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 24px 120px;
+}
+
+.imp-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    margin-bottom: 44px;
+}
+
+.imp-brand img {
+    border-radius: 7px;
+}
+
+h1 {
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.imp-lead {
+    margin: 0 0 28px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 600px;
+}
+
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    background: var(--field);
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+kbd {
+    font-family: var(--font);
+    font-size: 12px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--card);
+}
+
+/* ---------- Step 1: sources ---------- */
+.imp-sources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 620px) {
+    .imp-sources {
+        grid-template-columns: 1fr;
+    }
+}
+
+.imp-source {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.imp-source:hover {
+    background: var(--card-hover);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.imp-source:active {
+    transform: scale(0.99);
+}
+
+.imp-source:focus-visible,
+.imp-btn:focus-visible,
+.imp-back:focus-visible,
+.imp-link:focus-visible,
+.grp-toggle:focus-visible,
+.grp-split:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.imp-source-icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--text);
+}
+
+.imp-source-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.imp-source-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.4;
+}
+
+.imp-source-text strong {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.imp-source-text span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ---------- Step 2: picking a file ---------- */
+.imp-back {
+    border: none;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    padding: 4px 0;
+    margin-bottom: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.imp-back::before {
+    content: "‹";
+    font-size: 18px;
+    line-height: 1;
+}
+
+.imp-back:hover {
+    color: var(--text);
+}
+
+.imp-howto,
+.imp-browsers {
+    margin: 0 0 12px;
+    padding: 18px 18px 18px 38px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    line-height: 1.7;
+}
+
+.imp-browsers {
+    padding-left: 34px;
+    color: var(--muted);
+}
+
+.imp-browsers b {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.imp-howto li + li {
+    margin-top: 6px;
+}
+
+.imp-path {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 2px;
+    flex-wrap: wrap;
+}
+
+.imp-path code {
+    padding: 6px 10px;
+    user-select: all;
+}
+
+.imp-copy {
+    border: 1px solid var(--line);
+    background: var(--card-hover);
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.imp-link {
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.imp-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 34px 20px;
+    border-radius: 18px;
+    border: 1.5px dashed color-mix(in srgb, var(--text) 25%, transparent);
+    background: var(--card);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.imp-drop.over,
+.imp-drop:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--card));
+}
+
+.imp-drop.busy {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.imp-drop input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.imp-drop-title {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.imp-drop-or {
+    color: var(--faint);
+    font-size: 12px;
+}
+
+.imp-error {
+    color: var(--danger);
+    margin: 12px 0 0;
+    line-height: 1.5;
+}
+
+.imp-fine {
+    color: var(--faint);
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 14px 0 0;
+}
+
+/* ---------- Buttons ---------- */
+.imp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card-hover);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.imp-btn:hover {
+    border-color: color-mix(in srgb, var(--text) 25%, transparent);
+}
+
+.imp-btn-primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: transparent;
+}
+
+.imp-btn-primary:hover {
+    filter: brightness(1.08);
+    border-color: transparent;
+}
+
+.imp-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+    filter: none;
+}
+
+/* ---------- Step 3: preview ---------- */
+.imp-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: -8px 0 18px;
+}
+
+.imp-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    margin: 0;
+}
+
+.imp-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grp {
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    overflow: hidden;
+    transition: opacity 0.15s ease;
+}
+
+.grp.is-skipped .grp-head-main,
+.grp.is-skipped .grp-swatch,
+.grp.is-skipped .grp-icons {
+    opacity: 0.45;
+}
+
+.grp-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+}
+
+.grp-swatch {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    background: var(--field);
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.grp-swatch svg {
+    width: 18px;
+    height: 18px;
+}
+
+.grp-head-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.grp-title {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    color: inherit;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 2px 6px;
+    margin-left: -7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+input.grp-title:hover {
+    border-color: var(--line);
+}
+
+input.grp-title:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--field);
+}
+
+.grp-meta {
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.grp-target {
+    flex: none;
+    max-width: 210px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background-color: var(--field);
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    padding: 0 8px;
+    cursor: pointer;
+}
+
+.grp-target:focus-visible {
+    outline: 2px solid var(--accent);
+}
+
+.grp-toggle {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.grp-toggle:hover {
+    background: var(--field);
+    color: var(--text);
+}
+
+.grp-toggle svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.15s ease;
+}
+
+.grp-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.grp-icons {
+    display: flex;
+    gap: 6px;
+    padding: 0 16px 14px 66px;
+    flex-wrap: wrap;
+}
+
+.grp-icons img,
+.grp-more {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--field);
+}
+
+.grp-more {
+    display: grid;
+    place-items: center;
+    width: auto;
+    padding: 0 6px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.grp.open .grp-icons {
+    display: none;
+}
+
+.grp-items {
+    list-style: none;
+    margin: 0;
+    padding: 4px 8px 10px;
+    border-top: 1px solid var(--line);
+    max-height: 360px;
+    overflow: auto;
+}
+
+.grp-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.grp-item label:hover {
+    background: var(--field);
+}
+
+.grp-item img {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    flex: none;
+}
+
+.grp-item-title {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.grp-item-host,
+.grp-item-folder {
+    flex: none;
+    max-width: 30%;
+    color: var(--faint);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.grp-item-folder {
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--muted);
+}
+
+.grp-meta-warn {
+    margin-top: 3px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #d97706;
+    font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+    .grp-meta-warn {
+        color: #fbbf24;
+    }
+}
+
+.grp-icons img.is-shared {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+    border-radius: 5px;
+}
+
+.grp-item.is-shared .grp-item-title {
+    color: #d97706;
+    font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+    .grp-item.is-shared .grp-item-title {
+        color: #fbbf24;
+    }
+}
+
+.grp-item.is-dupe .grp-item-title::after {
+    content: "  · already in Axis";
+    color: var(--faint);
+    font-size: 12px;
+}
+
+.grp-split {
+    display: block;
+    margin: 0 16px 14px 66px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.grp-split:hover {
+    color: var(--text);
+}
+
+/* Heads-up when Arc spaces came from different profiles */
+.imp-callout {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    background: rgba(245, 158, 11, 0.09);
+    max-width: 640px;
+}
+
+.imp-callout[hidden] {
+    display: none;
+}
+
+.imp-callout-title {
+    font-weight: 650;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.imp-callout p {
+    margin: 0 0 6px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.imp-shared-list {
+    list-style: none;
+    margin: 8px 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.imp-shared-list[hidden] {
+    display: none;
+}
+
+.imp-shared-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.imp-shared-list img {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border-radius: 4px;
+}
+
+.imp-shared-list b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.imp-shared-list span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.imp-shared-list li.imp-shared-more {
+    background: none;
+    border: 0;
+    padding: 0 2px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.imp-callout-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.imp-seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--field);
+}
+
+.imp-seg-btn {
+    font: inherit;
+    font-size: 12.5px;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    padding: 5px 11px;
+    cursor: pointer;
+}
+
+.imp-seg-btn:hover {
+    background: var(--card-hover);
+}
+
+.imp-seg-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+.imp-notes {
+    color: var(--faint);
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin: 14px 0 0;
+    padding-left: 18px;
+}
+
+.imp-notes:empty {
+    display: none;
+}
+
+/* Sticky import bar */
+.imp-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    width: min(712px, calc(100vw - 32px));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 10px 10px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    z-index: 5;
+}
+
+.imp-bar-info {
+    color: var(--muted);
+    font-size: 13px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- Step 4: done ---------- */
+.imp-done {
+    text-align: center;
+    padding-top: 30px;
+}
+
+.imp-done-mark {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: var(--accent-text);
+    animation: pop 0.35s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+.imp-done-mark svg {
+    width: 30px;
+    height: 30px;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+}
+
+.imp-done-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 520px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.imp-done-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* ---------- Backup ---------- */
+h2.imp-section {
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    margin: 44px 0 6px;
+}
+
+.imp-lead-small {
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.imp-card {
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    margin-bottom: 16px;
+}
+
+.imp-card-title {
+    margin: 0 0 8px;
+    font-weight: 600;
+}
+
+.imp-counts {
+    margin: 0;
+    padding-left: 18px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.imp-check-block {
+    display: flex;
+    margin-bottom: 18px;
+}
+
+.imp-faint {
+    color: var(--faint);
+}
+
+.imp-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.imp-warn {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: color-mix(in srgb, #f59e0b 14%, transparent);
+    border: 1px solid color-mix(in srgb, #f59e0b 35%, transparent);
+    line-height: 1.5;
+}
+
+#restore-preview {
+    margin-top: 16px;
+}

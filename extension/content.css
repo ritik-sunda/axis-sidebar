@@ -1,0 +1,210 @@
+/* Invisible trigger strip along the left edge */
+#arc-sidebar-hover-trigger {
+  position: fixed;
+  top: 50px;
+  /* CRITICAL: Leaves dead space so clicking native tabs won't trigger the sidebar */
+  left: 0;
+  width: 14px;
+  /* Slightly wider for easier grabbing */
+  height: calc(100vh - 50px);
+  z-index: 2147483646;
+  background: transparent;
+}
+
+/* The sliding drawer holding your sidebar (NO default transition) */
+#arc-sidebar-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  z-index: 2147483647;
+  transform: translateX(-100%);
+  box-shadow: none;
+  background: transparent !important;
+}
+
+/* Dedicated class applied ONLY when the user physically moves the mouse */
+#arc-sidebar-drawer.has-transition {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+#arc-sidebar-drawer.visible,
+#arc-sidebar-drawer.pinned {
+  transform: translateX(0);
+  /* Deep shadow to separate it from the webpage */
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25), 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+#arc-sidebar-drawer iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent !important;
+  background-color: transparent !important;
+  color-scheme: light dark;
+}
+
+/* Add to the very bottom */
+#arc-sidebar-drawer.no-transition {
+  transition: none !important;
+}
+/* =========================================================
+   PEEK: panel over the page
+========================================================= */
+#axis-peek-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  visibility: visible !important;
+  /* fill the window (a popover would shrink to fit) */
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  overflow: visible !important;
+  background: transparent !important;
+  transform: none !important;
+  zoom: 1 !important;
+  filter: none !important;
+  animation: none !important;
+  transition: none !important;
+  /* an older Axis's stylesheet can still be in a tab that was open during an
+     update: it faded this layer in and blurred it */
+  opacity: 1 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color-scheme: normal;
+}
+
+/* ...and it shifted the panel left by half its width ("translate(-50%)").
+   More specific than that old rule, but not !important, so the opening
+   animation can still move it. */
+#axis-peek-overlay #axis-peek-panel#axis-peek-panel {
+  transform: none;
+}
+
+#axis-peek-overlay::backdrop {
+  background: transparent;
+}
+
+/* The dimmed page fades on its own layer, so the panel itself is never
+   see-through while it springs open */
+#axis-peek-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.34);
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+#axis-peek-overlay.axis-peek-in::before {
+  opacity: 1;
+}
+
+#axis-peek-panel {
+  display: block !important;
+  visibility: visible !important;
+  /* a page's own CSS animations can't run on the Peek (Axis animates it itself) */
+  animation: none !important;
+  transition: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  transform: none;
+  opacity: 1;
+  position: absolute !important;
+  /* centred without a transform, so the opening animation can use one */
+  left: max(48px, calc(50% - 590px)) !important;
+  top: 24px !important;
+  width: min(1180px, calc(100% - 96px)) !important;
+  height: calc(100vh - 48px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  transform-origin: 50% 50% !important;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 700px) {
+  #axis-peek-panel {
+    width: calc(100% - 24px) !important;
+    left: 12px !important;
+    top: 12px !important;
+    height: calc(100vh - 24px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #axis-peek-overlay::before,
+  #axis-peek-panel {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   PRESS AND HOLD A LINK -> PEEK: the ring around the pointer
+========================================================= */
+#axis-hold-ring {
+  position: fixed !important;
+  inset: auto !important;
+  z-index: 2147483647 !important;
+  display: block !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 2.5px rgba(0, 0, 0, 0.35));
+}
+
+#axis-hold-ring::backdrop {
+  background: transparent;
+}
+
+#axis-hold-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+#axis-hold-ring circle {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* White track with a dark fill: visible on light and dark pages */
+#axis-hold-ring .axis-hold-track {
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 5.5;
+}
+
+#axis-hold-ring .axis-hold-fill {
+  stroke: #18181b;
+  stroke-width: 3;
+  stroke-dasharray: 75.4;
+  stroke-dashoffset: 75.4;
+  animation: axis-hold-fill var(--axis-hold-ms, 380ms) linear forwards;
+}
+
+@keyframes axis-hold-fill {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

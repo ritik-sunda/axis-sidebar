@@ -1,0 +1,257 @@
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #f4f4f5;
+    color-scheme: normal;
+}
+
+body {
+    background: rgba(12, 12, 14, 0.78);
+}
+
+/* Opened as its own window (no page behind to blur) */
+html.is-window body {
+    background: #141416;
+}
+
+.cropper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 28px 36px 24px;
+    gap: 18px;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cropper-header h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 650;
+}
+
+.cropper-header p {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.cropper-main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 28px;
+}
+
+.stage-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000;
+    touch-action: none;
+    user-select: none;
+}
+
+.stage-media {
+    position: absolute;
+    inset: 0;
+}
+
+.stage-media img,
+.stage-media video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+.crop-frame {
+    position: absolute;
+    box-sizing: border-box;
+    border: 2px solid #ffffff;
+    border-radius: 6px;
+    /* Dims everything outside the frame */
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.58);
+    cursor: move;
+    outline: none;
+}
+
+.crop-frame:focus-visible {
+    border-color: #a5b4fc;
+}
+
+.grid-line {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+}
+
+.grid-line.v1 { left: 33.33%; top: 0; bottom: 0; width: 1px; }
+.grid-line.v2 { left: 66.66%; top: 0; bottom: 0; width: 1px; }
+.grid-line.h1 { top: 33.33%; left: 0; right: 0; height: 1px; }
+.grid-line.h2 { top: 66.66%; left: 0; right: 0; height: 1px; }
+
+/* Corner brackets drawn INSIDE the frame, so they stay fully visible and
+   grabbable even when the frame touches the edge of the picture */
+.handle {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    box-sizing: border-box;
+    border: 0 solid #ffffff;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+}
+
+.handle::before {
+    /* bigger invisible grab area */
+    content: "";
+    position: absolute;
+    inset: -8px;
+}
+
+.handle[data-handle="tl"] { left: -2px; top: -2px; border-left-width: 4px; border-top-width: 4px; border-top-left-radius: 6px; cursor: nwse-resize; }
+.handle[data-handle="tr"] { right: -2px; top: -2px; border-right-width: 4px; border-top-width: 4px; border-top-right-radius: 6px; cursor: nesw-resize; }
+.handle[data-handle="bl"] { left: -2px; bottom: -2px; border-left-width: 4px; border-bottom-width: 4px; border-bottom-left-radius: 6px; cursor: nesw-resize; }
+.handle[data-handle="br"] { right: -2px; bottom: -2px; border-right-width: 4px; border-bottom-width: 4px; border-bottom-right-radius: 6px; cursor: nwse-resize; }
+
+/* ---------- Preview ---------- */
+.preview-pane {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.preview-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.preview-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    background: #000;
+}
+
+.preview-box canvas {
+    display: block;
+}
+
+.preview-mock {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Mini sidebar sketch drawn over the preview */
+.mock-sidebar {
+    position: absolute;
+    inset: 0;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mock-title { height: 9px; width: 55%; border-radius: 4px; margin-bottom: 6px; }
+.mock-row { height: 20px; border-radius: 6px; }
+.mock-row.faint { opacity: 0.55; }
+.mock-gap { height: 8px; }
+
+.mock-dark .mock-title { background: rgba(255, 255, 255, 0.9); }
+.mock-dark .mock-row { background: rgba(255, 255, 255, 0.2); }
+.mock-light .mock-title { background: rgba(0, 0, 0, 0.8); }
+.mock-light .mock-row { background: rgba(0, 0, 0, 0.12); }
+
+.mock-ntp {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.mock-clock { font-size: 26px; font-weight: 650; letter-spacing: -0.03em; }
+.mock-search { width: 55%; height: 14px; border-radius: 5px; }
+.mock-dark .mock-clock { color: #ffffff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4); }
+.mock-dark .mock-search { background: rgba(255, 255, 255, 0.25); }
+.mock-light .mock-clock { color: #18181b; }
+.mock-light .mock-search { background: rgba(255, 255, 255, 0.6); }
+
+/* ---------- Footer ---------- */
+.cropper-error {
+    margin: 0;
+    color: #fca5a5;
+    font-size: 13px;
+}
+
+.cropper-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.btn.primary {
+    background: #ffffff;
+    color: #18181b;
+}
+
+.btn.primary:hover {
+    background: #e4e4e7;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+@media (max-width: 760px) {
+    .preview-pane { display: none; }
+}

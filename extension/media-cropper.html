@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Choose area - Axis</title>
+  <link rel="stylesheet" href="media-cropper.css">
+</head>
+
+<body>
+  <div class="cropper" id="cropper">
+    <header class="cropper-header">
+      <h1 id="cropper-title">Choose what shows in your sidebar</h1>
+      <p>Drag the frame to move it. Drag a corner or scroll to resize. Double-click to reset.</p>
+    </header>
+
+    <div class="cropper-main">
+      <div class="stage-wrap" id="stage-wrap">
+        <div class="stage" id="stage">
+          <div class="stage-media" id="stage-media"></div>
+          <div class="crop-frame" id="crop-frame" tabindex="0" aria-label="Selected area. Use arrow keys to move.">
+            <div class="grid-line v1"></div>
+            <div class="grid-line v2"></div>
+            <div class="grid-line h1"></div>
+            <div class="grid-line h2"></div>
+            <div class="handle" data-handle="tl"></div>
+            <div class="handle" data-handle="tr"></div>
+            <div class="handle" data-handle="bl"></div>
+            <div class="handle" data-handle="br"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="preview-pane">
+        <div class="preview-label">Preview</div>
+        <div class="preview-box" id="preview-box">
+          <canvas id="preview-canvas"></canvas>
+          <div class="preview-mock" id="preview-mock"></div>
+        </div>
+      </aside>
+    </div>
+
+    <p class="cropper-error" id="cropper-error" hidden></p>
+
+    <footer class="cropper-footer">
+      <button type="button" class="btn secondary" id="cancel-btn">Cancel</button>
+      <button type="button" class="btn primary" id="save-btn">Use this area</button>
+    </footer>
+  </div>
+  <script src="frame-gate.js" data-load="shortcuts.js media-store.js media-cropper.js"></script>
+</body>
+
+</html>

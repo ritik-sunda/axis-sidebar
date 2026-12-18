@@ -1,0 +1,363 @@
+/* =========================================================
+   AXIS COMMAND BAR
+   Colours come from the active space (set by command-bar.js):
+     --cb-base   space background colour
+     --cb-glow   space accent colour (soft glow in the corner)
+     --cb-sel    selected-row colour (accent, if it stands out enough)
+     --cb-sel-fg text colour on the selected row
+========================================================= */
+:root {
+    --cb-base: #1e1e20;
+    --cb-glow: transparent;
+    --cb-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    --cb-bg: color-mix(in srgb, var(--cb-base) 40%, #161618);
+    --cb-text: #f4f4f5;
+    --cb-muted: rgba(255, 255, 255, 0.5);
+    --cb-faint: rgba(255, 255, 255, 0.32);
+    --cb-border: rgba(255, 255, 255, 0.12);
+    --cb-divider: rgba(255, 255, 255, 0.07);
+    --cb-sel-default: rgba(255, 255, 255, 0.12);
+    --cb-sel-fg-default: #ffffff;
+    --cb-kbd-bg: rgba(255, 255, 255, 0.1);
+    --cb-hl: #ffffff;
+}
+
+:root.light {
+    --cb-bg: color-mix(in srgb, var(--cb-base) 28%, #fbfbfb);
+    --cb-text: #18181b;
+    --cb-muted: rgba(0, 0, 0, 0.5);
+    --cb-faint: rgba(0, 0, 0, 0.35);
+    --cb-border: rgba(0, 0, 0, 0.1);
+    --cb-divider: rgba(0, 0, 0, 0.07);
+    --cb-sel-default: rgba(0, 0, 0, 0.07);
+    --cb-sel-fg-default: #18181b;
+    --cb-kbd-bg: rgba(0, 0, 0, 0.07);
+    --cb-hl: #000000;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+    font-family: var(--cb-font);
+}
+
+@keyframes cbIn {
+    from { opacity: 0; transform: scale(0.97) translateY(-6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cmd-bar {
+    width: 100%;
+    box-sizing: border-box;
+    color: var(--cb-text);
+    background-color: var(--cb-bg);
+    background-image: radial-gradient(130% 160% at 0% 0%, color-mix(in srgb, var(--cb-glow) 24%, transparent), transparent 55%);
+    border: 1px solid var(--cb-border);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cmd-bar.animate-in {
+    animation: cbIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---------- Input ---------- */
+.cmd-input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 58px;
+    padding: 0 16px 0 20px;
+    box-sizing: border-box;
+}
+
+.cmd-bar.has-results .cmd-input-row {
+    border-bottom: 1px solid var(--cb-divider);
+}
+
+.cmd-input-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--cb-muted);
+}
+
+.cmd-input-icon img {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+}
+
+#cmd-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    margin: 0;
+    padding: 0;
+    height: 28px;
+    font-size: 17px;
+    font-family: inherit;
+    color: var(--cb-text);
+    caret-color: var(--cb-text);
+}
+
+#cmd-input::placeholder {
+    color: var(--cb-faint);
+}
+
+.cmd-clear {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--cb-kbd-bg);
+    color: var(--cb-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.cmd-clear[hidden] {
+    display: none;
+}
+
+.cmd-clear:hover {
+    color: var(--cb-text);
+}
+
+/* ---------- Results ---------- */
+.cmd-results {
+    max-height: 392px;
+    overflow-y: auto;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    scrollbar-width: thin;
+}
+
+.cmd-results:empty {
+    display: none;
+}
+
+.cmd-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--cb-text);
+    user-select: none;
+}
+
+.cmd-row.selected {
+    background: var(--cb-sel, var(--cb-sel-default));
+    color: var(--cb-sel-fg, var(--cb-sel-fg-default));
+}
+
+.cmd-row-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.75;
+}
+
+.cmd-row-icon img {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+.cmd-row-icon.is-favicon {
+    opacity: 1;
+}
+
+.cmd-row-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.cmd-row-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.cmd-row-title .hl {
+    font-weight: 650;
+    color: var(--cb-hl);
+}
+
+.cmd-row.selected .cmd-row-title .hl {
+    color: inherit;
+}
+
+.cmd-row-sub {
+    font-size: 12px;
+    color: var(--cb-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 3;
+    min-width: 0;
+}
+
+.cmd-row.selected .cmd-row-sub {
+    color: inherit;
+    opacity: 0.7;
+}
+
+.cmd-row-meta {
+    flex-shrink: 0;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Type label on unselected rows ("Open tab", "Favorite"...),
+   the action ("Switch to Tab ↵") on the selected row */
+.cmd-row-label {
+    color: var(--cb-faint);
+}
+
+.cmd-row-action {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+.cmd-row.selected .cmd-row-label {
+    display: none;
+}
+
+.cmd-row.selected .cmd-row-action {
+    display: flex;
+}
+
+kbd {
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cb-kbd-bg);
+}
+
+.cmd-row.selected kbd {
+    background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* ---------- Footer ---------- */
+.cmd-footer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 34px;
+    padding: 0 18px;
+    border-top: 1px solid var(--cb-divider);
+    font-size: 11.5px;
+    color: var(--cb-faint);
+    user-select: none;
+}
+
+.cmd-footer span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cmd-footer kbd {
+    color: var(--cb-muted);
+}
+
+/* Google suggestions on/off switch (right side of the footer) */
+.cmd-suggest-toggle {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 4px 3px 8px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--cb-faint);
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+}
+
+.cmd-suggest-toggle:hover {
+    color: var(--cb-muted);
+    background: var(--cb-kbd-bg);
+}
+
+.cmd-switch {
+    position: relative;
+    width: 26px;
+    height: 15px;
+    border-radius: 999px;
+    background: var(--cb-kbd-bg);
+    box-shadow: inset 0 0 0 1px var(--cb-border);
+    transition: background-color 0.15s ease;
+}
+
+.cmd-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--cb-muted);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.cmd-suggest-toggle[aria-checked="true"] {
+    color: var(--cb-muted);
+}
+
+.cmd-suggest-toggle[aria-checked="true"] .cmd-switch {
+    background: var(--cb-sel, #3b82f6);
+    box-shadow: none;
+}
+
+.cmd-suggest-toggle[aria-checked="true"] .cmd-switch::after {
+    transform: translateX(11px);
+    background: var(--cb-sel-fg, #ffffff);
+}

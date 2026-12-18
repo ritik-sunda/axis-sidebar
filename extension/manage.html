@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Axis - Manage Spaces</title>
+    <link rel="stylesheet" href="manage.css">
+</head>
+
+<body>
+    <!-- Active space's image/video, blurred behind everything -->
+    <div class="manage-media-bg" id="manage-media-bg" aria-hidden="true"></div>
+
+    <div class="library-container">
+        <!-- Static UI mimicking Arc's library sidebar -->
+        <aside class="sidebar-nav">
+            <button class="nav-item active" id="nav-spaces" type="button" aria-current="page">📁 Spaces</button>
+            <button class="nav-item" id="nav-shortcuts" type="button" title="See and change Axis's keyboard shortcuts">⌨️ Shortcuts</button>
+            <button class="nav-item nav-import" id="nav-import" type="button" title="From Arc, another browser, or Chrome's bookmarks and tabs">📥 Import</button>
+            <button class="nav-item nav-import" id="nav-backup" type="button" title="Save Axis to a file, or restore it from one">💾 Backup</button>
+        </aside>
+
+        <!-- Main Board Area -->
+        <main class="board-area">
+            <div class="board-scroll" id="spaces-board">
+                <!-- Columns will be injected here by JS -->
+            </div>
+            <button id="add-space-btn" class="add-btn" title="Add New Space">＋</button>
+        </main>
+
+        <!-- Keyboard shortcuts: click one, press the keys you want -->
+        <main class="shortcuts-view" id="shortcuts-view" hidden>
+            <div class="sc-card">
+                <h1>Keyboard shortcuts</h1>
+                <p class="sc-sub">Click a shortcut, then press the keys you want. Esc cancels, ⌫ removes it.</p>
+                <div class="sc-list" id="sc-list"></div>
+
+                <h2>Open a link in Peek</h2>
+                <div class="sc-switch" role="radiogroup" aria-label="How to open a link in Peek">
+                    <button type="button" role="radio" data-peek-mode="enter">Point and press a key</button>
+                    <button type="button" role="radio" data-peek-mode="hold">Press and hold</button>
+                </div>
+                <div class="sc-row" id="sc-peek-row">
+                    <div class="sc-text">
+                        <div class="sc-name">Point at a link and press</div>
+                        <div class="sc-note" id="sc-peek-note"></div>
+                    </div>
+                    <div class="sc-controls">
+                        <button type="button" class="sc-reset" id="sc-peek-reset" title="Back to Enter" hidden>↺</button>
+                        <button type="button" class="sc-key" id="sc-peek-key"></button>
+                    </div>
+                </div>
+                <p class="sc-error" id="sc-peek-error" hidden></p>
+                <div class="sc-row" id="sc-hold-row" hidden>
+                    <div class="sc-text">
+                        <div class="sc-name">Press and hold a link</div>
+                        <div class="sc-note">Hold the mouse button on a link for half a second. A ring fills while you hold; moving the mouse cancels it.</div>
+                    </div>
+                </div>
+
+                <p class="sc-foot">
+                    These work on websites and in Axis. Shortcuts set in Chrome also work everywhere, even on
+                    Chrome's own pages, but they can only be changed in Chrome.
+                    <button type="button" class="sc-link" id="sc-open-chrome">Open Chrome's shortcut settings</button>
+                </p>
+            </div>
+        </main>
+    </div>
+
+<!-- Invisible Backdrop to intercept outside clicks -->
+    <div id="popover-backdrop" class="popover-backdrop hidden"></div>
+
+    <!-- Floating Theme Editor Popover -->
+    <div id="theme-editor-popover" class="theme-popover hidden">
+        <iframe id="theme-editor-frame" src="theme-editor.html"></iframe>
+    </div>
+    <!-- Bottom-Left Back Arrow to close Manage Spaces -->
+    <button id="close-manage-btn" class="manage-back-btn" title="Back to browsing">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+    </button>
+
+  <script src="frame-gate.js" data-load="shortcuts.js media-store.js pin-folders.js manage.js"></script>
+</body>
+</html>

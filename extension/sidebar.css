@@ -1,0 +1,1389 @@
+:root {
+  --app-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --sidebar-gradient: none;
+  --page-background: #171923;
+  --sidebar-background: #202331;
+  --text-color: #f3f4f6;
+  --active-background: #35394f;
+  --hover-background: #292d3e;
+  --muted-text: #a1a1aa;
+  --border-color: #44485e;
+  --focus-color: #a78bfa;
+}
+
+*, *::before, *::after, input, button, select, textarea, dialog {
+  font-family: var(--app-font) !important;
+}
+
+:root[data-theme="default"] {
+  --page-background: #171923;
+  --sidebar-background: #1e1e2e;
+  --text-color: #f3f4f6;
+  --active-background: #35394f;
+  --hover-background: #292d3e;
+  --muted-text: #a1a1aa;
+  --border-color: #44485e;
+  --focus-color: #a78bfa;
+  --sidebar-gradient: radial-gradient(circle at 50% 0%, rgba(167, 139, 250, 0.08), transparent 70%);
+}
+
+:root[data-theme="ocean"] {
+  --page-background: #0b1623;
+  --sidebar-background: #102238;
+  --text-color: #e2edf7;
+  --active-background: rgba(36, 72, 102, 0.7);
+  --hover-background: rgba(25, 52, 78, 0.7);
+  --muted-text: #a9bfd3;
+  --border-color: rgba(54, 83, 109, 0.5);
+  --focus-color: #7dd3fc;
+  --sidebar-gradient:
+    radial-gradient(circle at 90% 10%, #6d28d955, transparent 55%),
+    radial-gradient(circle at 10% 90%, #14b8a644, transparent 60%),
+    linear-gradient(160deg, rgba(16, 34, 56, 0.75), rgba(22, 78, 99, 0.75));
+}
+
+:root[data-theme="sunset"] {
+  --page-background: #1e121e;
+  --sidebar-background: #271428;
+  --text-color: #fdf2f8;
+  --active-background: rgba(102, 27, 27, 0.7);
+  --hover-background: rgba(78, 22, 22, 0.7);
+  --muted-text: #f9a8d4;
+  --border-color: rgba(109, 40, 217, 0.5);
+  --focus-color: #f472b6;
+  --sidebar-gradient:
+    radial-gradient(circle at 90% 10%, #f43f5e55, transparent 55%),
+    radial-gradient(circle at 10% 90%, #facc1544, transparent 60%),
+    linear-gradient(160deg, rgba(39, 20, 40, 0.75), rgba(78, 22, 22, 0.75));
+}
+
+:root[data-theme="Forest Mint"] {
+  --page-background: #1a2a1d;
+  --sidebar-background: #2a3a2d;
+  --text-color: #f0f8f2;
+  --active-background: rgba(42, 58, 45, 0.7);
+  --hover-background: rgba(34, 46, 37, 0.7);
+  --muted-text: #a8cfa2;
+  --border-color: rgba(76, 102, 84, 0.5);
+  --focus-color: #86c99d;
+  --sidebar-gradient:
+    radial-gradient(circle at 90% 10%, #86c99d55, transparent 55%),
+    radial-gradient(circle at 10% 90%, #4ade8044, transparent 60%),
+    linear-gradient(160deg, rgba(42, 58, 45, 0.75), rgba(34, 46, 37, 0.75));
+}
+
+:root[data-theme="Cyber Neon"] {
+  --page-background: #0f0f1b;
+  --sidebar-background: #1a1a2e;
+  --text-color: #f0f0f0;
+  --active-background: rgba(139, 92, 246, 0.7);
+  --hover-background: rgba(106, 27, 231, 0.7);
+  --muted-text: #a78bfa;
+  --border-color: rgba(139, 92, 246, 0.5);
+  --focus-color: #a78bfa;
+  --sidebar-gradient:
+    radial-gradient(circle at 90% 10%, #a78bfa55, transparent 55%),
+    radial-gradient(circle at 10% 90%, #14b8a644, transparent 60%),
+    linear-gradient(160deg, rgba(26, 26, 46, 0.75), rgba(139, 92, 246, 0.75));
+}
+
+:root[data-theme="custom"] {
+  --sidebar-background: var(--space-bg, #1e1e2e);
+  --page-background: var(--sidebar-background);
+  --text-color: #ffffff;
+  --muted-text: rgba(255, 255, 255, 0.7);
+  --hover-background: rgba(255, 255, 255, 0.12);
+  --active-background: rgba(255, 255, 255, 0.2);
+  --border-color: rgba(255, 255, 255, 0.15);
+  --sidebar-gradient:
+    radial-gradient(ellipse 90% 70% at 15% 10%, var(--space-color-1, #1e1e2e) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 70% at 85% 90%, var(--space-color-2, #102238) 0%, transparent 65%),
+    linear-gradient(160deg, var(--space-color-1, #1e1e2e) 0%, var(--space-color-2, #102238) 100%);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--text-color);
+  overscroll-behavior: none !important;
+  color-scheme: normal;
+}
+
+.sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  width: 100% !important;
+  padding: 18px 16px 20px 16px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  position: relative;
+  z-index: 1;
+
+  /* Allow inline space themes to render cleanly */
+  background-color: var(--sidebar-background, #101a14);
+  background-image: var(--sidebar-gradient, none);
+
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+
+  backdrop-filter: blur(36px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(180%) !important;
+  pointer-events: auto !important;
+  transition: background-color 0.35s ease, background-image 0.35s ease !important;
+}
+
+/* Ensure inner track containers are 100% transparent to prevent any seams */
+.spaces-carousel-viewport,
+.spaces-carousel-track,
+.space-pane,
+#space-dots-container {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Noise overlay */
+.sidebar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--theme-roughness, 0);
+  background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.6"/></svg>');
+  mix-blend-mode: overlay;
+}
+
+/* Header & Title Alignment */
+.sidebar-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 8px !important;
+  position: relative !important;
+  z-index: 100 !important;
+}
+
+.space-title-wrapper {
+  margin: 0 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  cursor: default !important;
+  user-select: none !important;
+}
+
+#active-space-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#active-space-title.is-editing-title {
+  outline: none !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 6px !important;
+  padding: 2px 6px !important;
+  margin: -2px -6px !important;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.4) !important;
+  cursor: text !important;
+  user-select: text !important;
+  display: inline-block;
+  max-width: 100%;
+}
+
+#space-options-btn {
+  background: transparent !important;
+  border: none !important;
+  color: var(--text-color, #ffffff) !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  opacity: 0.65 !important;
+  transition: opacity 0.15s ease, background-color 0.15s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#space-options-btn:hover {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.space-header-container {
+  position: relative;
+}
+
+.space-header-container .arc-menu {
+  position: absolute;
+  top: 100% !important;
+  right: 0 !important;
+  left: auto !important;
+  margin-top: 6px !important;
+  transform-origin: top right !important;
+  width: 170px;
+  background: rgba(30, 30, 32, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 9999 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.arc-menu.hidden {
+  display: none !important;
+}
+
+.arc-menu button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  text-align: left;
+  padding: 7px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.arc-menu button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.menu-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 4px 0;
+}
+
+/* Dividers */
+.header-divider {
+  height: 1px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin: 4px 0 10px 0;
+}
+
+.today-divider {
+  height: 1px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin: 12px 0 6px 0;
+}
+
+/* =========================================================
+   ARC CONTINUOUS HORIZONTAL CAROUSEL
+========================================================= */
+.spaces-carousel-viewport {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  user-select: none;
+}
+
+.spaces-carousel-track {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  will-change: transform;
+  transition: transform 0.38s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.spaces-carousel-track.is-swiping {
+  transition: none !important;
+}
+
+/* Individual Space Pane (100% Width of Sidebar) */
+.space-pane {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.space-pane::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+
+/* Sections keep their full height: with lots of pins the pane scrolls instead
+   of squashing the pinned list and letting it spill over "New Tab" */
+.space-pane > * {
+  flex-shrink: 0 !important;
+}
+
+/* Tab Containers & Drop Zones */
+.drop-zone {
+  width: 100% !important;
+  min-height: 36px !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.drop-zone.drag-over {
+  background: rgba(255, 255, 255, 0.08) !important;
+  outline: 2px dashed rgba(255, 255, 255, 0.35) !important;
+  outline-offset: -2px !important;
+}
+
+/* Pinned & Unpinned Lists in Every Space Pane (Class + ID support) */
+.pinned-list,
+.unpinned-tabs,
+#pinned-list,
+#unpinned-tabs {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Ensure the unpinned section occupies the full bottom area of the space pane */
+.unpinned-section {
+  flex: 1 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 120px !important;
+  box-sizing: border-box !important;
+  border-radius: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: background-color 0.15s ease, outline 0.15s ease !important;
+}
+
+.unpinned-section.drag-over {
+  background: rgba(255, 255, 255, 0.06) !important;
+  outline: 2px dashed rgba(255, 255, 255, 0.25) !important;
+  outline-offset: -2px !important;
+}
+
+.unpinned-tabs {
+  min-height: 48px !important;
+  margin-top: 4px !important;
+  margin-bottom: 12px !important;
+  flex: 1 1 auto !important;
+}
+
+/* + NEW TAB Button styled like an unopened pinned tab */
+#new-tab-btn,
+.section-title.today-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+  padding: 7px 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  user-select: none;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 32px;
+  background: transparent !important;
+  color: var(--text-color, #ffffff) !important;
+  opacity: 0.65;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.5px;
+  transition: background-color 0.15s ease, opacity 0.15s ease !important;
+  border: none !important;
+  margin: 0 !important;
+}
+
+#new-tab-btn:hover,
+.section-title.today-title:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  opacity: 0.9 !important;
+}
+
+#new-tab-btn:active,
+.section-title.today-title:active {
+  background: rgba(255, 255, 255, 0.14) !important;
+  opacity: 1 !important;
+}
+
+.new-tab-plus {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+/* Glass Tab Items matching Manage Spaces Card Tabs */
+.tab-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 32px;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border: 1px solid transparent;
+}
+
+.tab-item * {
+  pointer-events: none;
+}
+
+.tab-item.dragging {
+  opacity: 0.35 !important;
+  transform: scale(0.98);
+}
+
+/* Unopened pinned tab */
+.tab-item.pinned-item.tab-is-closed {
+  background: transparent !important;
+  color: var(--text-color, #ffffff) !important;
+}
+
+.tab-item.pinned-item.tab-is-closed:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Open pinned tab */
+.tab-item.pinned-item.tab-is-open {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.25);
+  opacity: 1 !important;
+  font-weight: 500;
+}
+
+.tab-item.pinned-item.tab-is-open:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Active tab currently in viewport */
+.tab-item.pinned-item.tab-is-active,
+.tab-item.unpinned-item.active {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
+
+.tab-item.unpinned-item {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.tab-item.unpinned-item:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.tab-row-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tab-icon {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 4px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.tab-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.tab-close-btn {
+  opacity: 0;
+  pointer-events: auto !important;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: 4px;
+  padding: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.tab-item:hover .tab-close-btn {
+  opacity: 0.65;
+}
+
+.tab-close-btn:hover {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Space Indicator Dots */
+#space-dots-container {
+  position: relative !important;
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  padding-bottom: 4px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  z-index: 10;
+}
+
+.space-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1), 
+              background-color 0.25s ease, 
+              box-shadow 0.25s ease;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+
+.space-dot:hover {
+  background-color: rgba(255, 255, 255, 0.7);
+  transform: scale(1.15);
+}
+
+.space-dot.active {
+  transform: scale(1.35) !important;
+  border: none !important;
+  z-index: 2;
+}
+
+/* Standalone + symbol without background disc */
+.space-dot.create-dot {
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0 2px;
+  transition: color 0.15s ease, transform 0.15s ease;
+  user-select: none;
+}
+
+.space-dot.create-dot:hover {
+  color: #ffffff !important;
+  background: transparent !important;
+  transform: scale(1.2);
+}
+
+.space-dot.create-dot.active {
+  color: #ffffff !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: scale(1.25);
+}
+
+/* Create Space View */
+.create-space-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  height: 100% !important;
+  box-sizing: border-box;
+}
+
+.create-space-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.create-space-art {
+  font-size: 42px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+}
+
+.create-space-heading {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #ffffff;
+}
+
+.create-space-subheading {
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 24px 0;
+  max-width: 220px;
+}
+
+.create-space-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#new-space-name-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #ffffff;
+  outline: none;
+}
+
+#new-space-name-input:focus {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.create-space-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.create-space-actions .primary-btn {
+  width: 100%;
+  padding: 10px;
+  background: #4f46e5;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.create-space-actions .secondary-btn {
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Drag and reorder visual state */
+.tab-item.pinned-item.dragging {
+  opacity: 0.35 !important;
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   ADAPTIVE CONTRAST FOR LIGHT & DARK THEMES
+========================================================= */
+.sidebar,
+#active-space-title,
+.tab-title,
+.section-title {
+  color: var(--text-color, #ffffff) !important;
+}
+
+/* Light Theme Mode Overrides */
+.sidebar.theme-light {
+  color: #18181b !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 8px 0 32px rgba(0, 0, 0, 0.1) !important;
+}
+
+.sidebar.theme-light #active-space-title {
+  color: #18181b !important;
+}
+
+.sidebar.theme-light #space-options-btn {
+  color: #18181b !important;
+  opacity: 0.7 !important;
+}
+
+.sidebar.theme-light #space-options-btn:hover {
+  background: rgba(0, 0, 0, 0.08) !important;
+  opacity: 1 !important;
+}
+
+.sidebar.theme-light .header-divider,
+.sidebar.theme-light .today-divider {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.sidebar.theme-light #new-tab-btn,
+.sidebar.theme-light .section-title.today-title {
+  color: #18181b !important;
+  opacity: 0.7 !important;
+}
+
+.sidebar.theme-light #new-tab-btn:hover,
+.sidebar.theme-light .section-title.today-title:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  opacity: 1 !important;
+}
+
+/* Light Theme Tabs */
+.sidebar.theme-light .tab-item {
+  color: #18181b !important;
+}
+
+.sidebar.theme-light .tab-item.pinned-item.tab-is-closed {
+  color: #18181b !important;
+}
+
+.sidebar.theme-light .tab-item.pinned-item.tab-is-closed:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+.sidebar.theme-light .tab-item.pinned-item.tab-is-open,
+.sidebar.theme-light .tab-item.unpinned-item {
+  background: rgba(0, 0, 0, 0.06) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  color: #18181b !important;
+}
+
+.sidebar.theme-light .tab-item.pinned-item.tab-is-open:hover,
+.sidebar.theme-light .tab-item.unpinned-item:hover {
+  background: rgba(0, 0, 0, 0.09) !important;
+}
+
+.sidebar.theme-light .tab-item.pinned-item.tab-is-active,
+.sidebar.theme-light .tab-item.unpinned-item.active {
+  background: rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid rgba(0, 0, 0, 0.14) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 3px 10px rgba(0, 0, 0, 0.08) !important;
+  color: #18181b !important;
+  font-weight: 600;
+}
+
+.sidebar.theme-light .tab-close-btn {
+  color: #18181b !important;
+}
+
+/* :not(.create-dot) — these used to also hit the "+" button, which has
+   border-radius 0, so on bright themes it became a solid black square. */
+.sidebar.theme-light .space-dot:not(.create-dot) {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+}
+
+.sidebar.theme-light .space-dot:not(.create-dot).active {
+  background-color: #18181b !important;
+}
+
+.sidebar.theme-light .space-dot.create-dot {
+  color: rgba(0, 0, 0, 0.6) !important;
+}
+
+.sidebar.theme-light .space-dot.create-dot:hover,
+.sidebar.theme-light .space-dot.create-dot.active {
+  color: #18181b !important;
+}
+
+/* Create Space screen on light themes (text was white-on-light) */
+.sidebar.theme-light .create-space-heading {
+  color: #18181b;
+}
+
+.sidebar.theme-light .create-space-subheading {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.sidebar.theme-light #new-space-name-input {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.18);
+  color: #18181b;
+}
+
+.sidebar.theme-light #new-space-name-input::placeholder {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.sidebar.theme-light #new-space-name-input:focus {
+  border-color: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.sidebar.theme-light .create-space-actions .secondary-btn {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Other white-on-light leftovers */
+.sidebar.theme-light .tab-close-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.theme-light #active-space-title.is-editing-title {
+  background: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.35) !important;
+}
+
+.sidebar.theme-light .drop-zone.drag-over,
+.sidebar.theme-light .unpinned-section.drag-over {
+  background: rgba(0, 0, 0, 0.05) !important;
+  outline-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+.sidebar.theme-light .header-divider,
+.sidebar.theme-light .today-divider {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+/* =========================================================
+   FAVORITES GRID (same in every space, like Arc)
+========================================================= */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 8px;
+  margin: 0 0 14px 0;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  border-radius: 12px;
+  transition: outline-color 0.15s ease;
+}
+
+.favorites-grid.drag-over {
+  outline: 2px dashed rgba(255, 255, 255, 0.35);
+  outline-offset: 3px;
+}
+
+.favorites-empty-hint {
+  grid-column: 1 / -1;
+  height: 38px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  color: var(--text-color, #ffffff);
+  opacity: 0.55;
+  pointer-events: none;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.favorites-grid.drag-over .favorites-empty-hint {
+  opacity: 0.85;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.fav-tile {
+  position: relative;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.fav-tile:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.fav-tile:active {
+  transform: scale(0.96);
+}
+
+.fav-tile.is-active {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.fav-tile.dragging {
+  opacity: 0.35;
+}
+
+.fav-icon,
+.fav-letter {
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.fav-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  object-fit: contain;
+}
+
+.fav-letter {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-color, #ffffff);
+}
+
+.fav-close-btn {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(24, 24, 27, 0.92);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 3;
+}
+
+.fav-tile:hover .fav-close-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Light themes */
+.sidebar.theme-light .fav-tile {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.sidebar.theme-light .fav-tile:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.theme-light .fav-tile.is-active {
+  background: rgba(0, 0, 0, 0.14);
+  border-color: rgba(0, 0, 0, 0.16);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar.theme-light .favorites-empty-hint {
+  border-color: rgba(0, 0, 0, 0.22);
+  color: #18181b;
+}
+
+.sidebar.theme-light .favorites-grid.drag-over {
+  outline-color: rgba(0, 0, 0, 0.3);
+}
+
+.sidebar.theme-light .fav-letter {
+  color: #18181b;
+}
+
+/* =========================================================
+   IMAGE / VIDEO THEME LAYER
+   z-index -1 inside .sidebar's own stacking context: drawn over the
+   sidebar's colour background but under all of its content.
+========================================================= */
+.sidebar-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  display: none;
+}
+
+.sidebar.has-media .sidebar-media {
+  display: block;
+}
+
+/* Gentle wash so text stays readable on busy pictures */
+.sidebar-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.sidebar.theme-light .sidebar-media::after {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 45%, rgba(255, 255, 255, 0.25) 100%);
+}
+
+.sidebar.has-media .tab-title,
+.sidebar.has-media #active-space-title {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.sidebar.has-media.theme-light .tab-title,
+.sidebar.has-media.theme-light #active-space-title {
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+/* Image/video themes fill the sidebar edge to edge. The normal 1px border
+   let the colour theme underneath show through as a thin outline (and its
+   17px inner corners didn't match the 18px picture corners), so drop it... */
+.sidebar.has-media,
+.sidebar.has-media.theme-light {
+  border: none !important;
+}
+
+/* ...and once the picture has loaded, hide the colour theme underneath so
+   it can't peek out along the curved corners either. Until then it stays
+   as a placeholder, so the sidebar never flashes see-through. */
+.sidebar.has-media.media-ready {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Switching to or from a picture happens in one step: a fade would pass
+   through a see-through background and flash the page behind the sidebar */
+.sidebar.axis-instant-bg {
+  transition: none !important;
+}
+
+/* Glass rim drawn on top of the picture instead of the border */
+.sidebar-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.sidebar.theme-light .sidebar-media::before {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================================
+   PINNED FOLDERS
+========================================================= */
+.pinned-folder {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.pinned-folder.dragging {
+  opacity: 0.4;
+}
+
+.tab-item.folder-header {
+  color: var(--text-color, #ffffff);
+  opacity: 0.82;
+  font-weight: 600;
+}
+
+.tab-item.folder-header:hover {
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+}
+
+.folder-chevron {
+  width: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  transform: rotate(90deg);
+  transition: transform 0.18s ease;
+}
+
+.pinned-folder.is-collapsed .folder-chevron {
+  transform: rotate(0deg);
+}
+
+.folder-glyph {
+  display: flex;
+  margin-left: -2px;
+  opacity: 0.85;
+}
+
+.folder-count {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 0.8;
+}
+
+.pinned-folder.is-collapsed .folder-count:not(:empty) {
+  display: inline-block;
+}
+
+.folder-name.is-editing {
+  pointer-events: auto !important;
+  user-select: text;
+  -webkit-user-select: text;
+  outline: none;
+  cursor: text;
+  text-overflow: clip !important;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.4);
+  border-radius: 5px;
+  padding: 1px 4px;
+  margin: -1px -4px;
+}
+
+.folder-children {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+/* Thin guide line down the left of an open folder */
+.folder-children::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.14;
+}
+
+/* A closed folder still shows the tab you're on, like Arc */
+.pinned-folder.is-collapsed .folder-children > :not(.tab-is-active) {
+  display: none !important;
+}
+
+.pinned-folder.is-collapsed .folder-children::before {
+  display: none;
+}
+
+.folder-empty {
+  list-style: none;
+  font-size: 12px;
+  padding: 6px 10px;
+  opacity: 0.45;
+  font-style: italic;
+}
+
+.pinned-folder.drop-target > .folder-header {
+  background: rgba(255, 255, 255, 0.16) !important;
+  outline: 1.5px dashed rgba(255, 255, 255, 0.5);
+  outline-offset: -1.5px;
+  opacity: 1;
+}
+
+.sidebar.theme-light .tab-item.folder-header:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.theme-light .folder-count {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.sidebar.theme-light .folder-name.is-editing {
+  background: rgba(0, 0, 0, 0.06);
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar.theme-light .pinned-folder.drop-target > .folder-header {
+  background: rgba(0, 0, 0, 0.08) !important;
+  outline-color: rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   MEDIA CONTROLS (tabs playing sound)
+========================================================= */
+.media-dock {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.media-dock[hidden] {
+  display: none !important;
+}
+
+.media-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 6px 7px 7px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--text-color, #ffffff);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.media-card:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.media-art {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin: 0 2px;
+}
+
+.media-art.is-artwork {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  object-fit: cover;
+  margin: 0;
+}
+
+.media-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.media-title,
+.media-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.media-title {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.media-sub {
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.media-btn {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.media-btn svg {
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.media-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  opacity: 1;
+}
+
+.media-btn:focus-visible,
+.media-card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.sidebar.theme-light .media-card {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.sidebar.theme-light .media-card:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.sidebar.theme-light .media-btn:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
